@@ -1,5 +1,6 @@
 let blocks = document.querySelectorAll(".blocks div");
 let turn = "X";
+let count =0;
 document.querySelector(".game .info span").innerHTML = turn;
 
 blocks.forEach((block) => {
@@ -14,6 +15,7 @@ function clickUser(block) {
     turn = "O";
     block.style.color = "#1cee2c";
     document.querySelector(".game .info span").innerHTML = turn;
+    count++;
     checkWinner();
   }
   if (block.innerHTML === "" && turn == "O") {
@@ -22,6 +24,7 @@ function clickUser(block) {
     block.style.color = "#6c9ce7";
     document.querySelector(".game .info span").innerHTML = turn;
     checkWinner();
+    count++;
   }
 }
 function checkWinner() {
@@ -73,6 +76,10 @@ function checkWinner() {
     blocks[2].innerHTML !== ""
   ) {
     winner(2, 4, 6, blocks[4].innerHTML);
+  } else {
+  if (count==9) {
+    draw();
+  }
   }
 }
 
@@ -82,6 +89,13 @@ function winner(num1, num2, num3, winnerName) {
   blocks[num3].style.backgroundColor = "#3f3f3f";
   document.querySelector(".start-screen").style.display = "flex";
   document.querySelector(".start-screen p span").innerHTML = winnerName;
+  document.querySelector(".btn").onclick = function () {
+    location.reload();
+  };
+}
+function draw() {
+  document.querySelector(".start-screen").style.display = "flex";
+  document.querySelector(".start-screen p ").innerHTML = "Draw !";
   document.querySelector(".btn").onclick = function () {
     location.reload();
   };
